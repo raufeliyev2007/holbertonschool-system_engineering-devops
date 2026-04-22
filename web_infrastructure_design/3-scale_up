@@ -1,0 +1,24 @@
+# 3. Scale up
+
+This infrastructure represents a highly available, scaled-out architecture for `www.foobar.com` where components are separated onto dedicated servers and the load balancing layer is redundant.
+
+## New Elements and Improvements
+
+* **1 Additional Server:** Added to create a high-availability cluster.
+* **Load Balancer Cluster:** A second HAProxy load balancer is added to work in a cluster with the first one. This ensures that if the primary load balancer fails, the secondary one can take over traffic immediately (usually managed via a Floating IP or VRRP).
+* **Split Components:** Each service (Web Server, Application Server, and Database) now runs on its own dedicated server instead of all sharing the same machine.
+
+## Specifics: Why these elements were added
+
+* **Separation of Web Servers:** We now have dedicated servers running only Nginx. This allows the web server to focus entirely on handling HTTP/HTTPS requests, SSL termination, and serving static content without competing for CPU/RAM with the database.
+* **Separation of Application Servers:** The application code (the "logic") now runs on its own dedicated hardware. This makes it easier to scale horizontally; if the application becomes slow, we can add more application servers without needing more databases or web servers.
+* **Separation of Databases:** Moving MySQL to its own server is critical for performance and security. Databases are often resource-heavy on Disk I/O and RAM. Keeping them isolated ensures that a spike in web traffic doesn't crash the database engine.
+* **Load Balancer Redundancy:** In previous designs, the single HAProxy was a Single Point of Failure (SPOF). By configuring a cluster of load balancers, we ensure the "front door" of our infrastructure stays open even if one balancer experiences a hardware failure.
+* **Scalability:** This modular design allows for "Vertical Scaling" (upgrading the specs of a specific server) or "Horizontal Scaling" (adding more servers to a specific layer) much more efficiently than a monolithic setup.
+
+## Infrastructure Architecture
+
+- **Load Balancer Layer:** 2 HAProxy servers in a cluster.
+- **Web Server Layer:** Servers running Nginx.
+- **Application Layer:** Servers running the codebase (Application Server).
+- **Database Layer:** Dedicated MySQL Primary and Replica servers.

@@ -1,0 +1,29 @@
+# 0. Simple web stack
+
+This infrastructure is a basic one-server setup designed to host the website `www.foobar.com`.
+
+## Infrastructure Overview
+
+- **Domain Name:** `foobar.com`
+- **Subdomain:** `www`
+- **Server IP:** `8.8.8.8`
+- **Web Server:** Nginx
+- **Application Server:** (e.g., Gunicorn, PM2, or PHP-FPM)
+- **Database:** MySQL
+- **Application Files:** The codebase of the website
+
+## Specifics
+
+* **What is a server?** A server is a physical or virtual machine that provides resources or services to other computers (clients) over a network.
+* **Role of the domain name:** It provides a human-readable address (`foobar.com`) so users don't have to remember the numeric IP address (`8.8.8.8`).
+* **Type of DNS record:** The `www` in `www.foobar.com` is an **A record** that points directly to the server's IP address.
+* **Role of the web server:** Nginx acts as the entry point. It handles HTTP requests, manages security, and serves static content (images, CSS).
+* **Role of the application server:** It executes the application logic (the code), processes dynamic data, and communicates with the database.
+* **Role of the database:** MySQL stores and manages the application's persistent data (users, posts, etc.) in a structured way.
+* **Communication:** The server and the user's computer communicate using the **HTTP/HTTPS** protocol over **TCP/IP**.
+
+## Issues with this infrastructure
+
+* **SPOF (Single Point of Failure):** Since everything is on one server, if the hardware fails or the web server crashes, the entire site goes down.
+* **Downtime for maintenance:** Whenever the web server or the application needs a restart (e.g., during code deployment), the site becomes temporarily unavailable.
+* **Scalability:** This setup cannot handle a large increase in traffic because all resources (CPU, RAM) are limited to a single machine.
